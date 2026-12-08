@@ -186,7 +186,7 @@ pub(super) fn optimize(wasm: &[u8], report: Option<&mut super::CodegenReport>) -
         let params = original_type.params.len() as u32;
         let mut columns: Vec<Vec<Integer>> = Vec::new();
         let mut positions = Vec::new();
-        for at in 0..first.constants.len() {
+        for (at, _) in first.constants.iter().enumerate() {
             let values = members
                 .iter()
                 .map(|i| bodies[*i].constants[at])
