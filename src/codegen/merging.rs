@@ -7,8 +7,6 @@ use wasm_encoder::{
 };
 use wasmparser::{CompositeInnerType, Operator, Parser, Payload};
 
-
-
 type Error = reencode::Error<Infallible>;
 
 #[cfg(test)]
