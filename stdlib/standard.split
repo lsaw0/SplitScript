@@ -1209,6 +1209,23 @@ namespace timer {
         index: u64,
     ) -> bool?;
 
+    /// Starts the timer
+    ///
+    /// This starts the timer if a run is not currently in progress
+    ///
+    /// # Example
+    ///
+    /// Starts the timer
+    ///
+    /// ```splitscript
+    /// # state "game.exe" {}
+    /// # onAttach {
+    ///     timer.start()
+    /// # }
+    /// ```
+    @intrinsic(TimerStart)
+    fn start() -> None;
+
     /// Skips the current split.
     ///
     /// This directly advances the timer without recording the current segment
@@ -1252,6 +1269,23 @@ namespace timer {
     /// ```
     @intrinsic(TimerUndoSplit)
     fn undoSplit() -> None;
+
+    /// Resets the timer
+    ///
+    /// This resets the timer if a run is currently in progress
+    ///
+    /// # Example
+    ///
+    /// Resets the timer
+    ///
+    /// ```splitscript
+    /// # state "game.exe" {}
+    /// # onAttach {
+    ///     timer.reset()
+    /// # }
+    /// ```
+    @intrinsic(TimerReset)
+    fn reset() -> None;
 
     /// Pauses the timer's game-time clock.
     ///

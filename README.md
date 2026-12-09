@@ -1,5 +1,13 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon.svg"><img src="assets/icon-light.svg" alt="" height="42" align="top"></picture> SplitScript
 
+This is a fucky, hacky, shitty fucking mess of a fork, but it works and that's all that matters.
+It was hell trying to understand this codebase which I have never worked with before.
+SplitScript is still early in development so the shit I added in here will get put into master of the original at some point
+and I can eventually supersede this godforsaken fork with that.
+
+But for now, this is what you get. Also, don't bother looking at GH Actions because it doesn't fucking work. Fuck Rust, fuck YML, and fuck Actions.
+
+<br>
 SplitScript is a statically typed language for writing autosplitters. It gives
 process memory, settings, timer decisions, errors, asynchronous discovery, and
 game-specific providers first-class language and standard-library support, then

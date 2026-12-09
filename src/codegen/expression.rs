@@ -4701,6 +4701,11 @@ fn compile_expr_unconverted(
                     ))
                     .instruction(&Instruction::End);
             }
+            IntrinsicId::TimerStart => {
+                function.instruction(&Instruction::Call(
+                    context.abi.function(AbiImportId::TimerStart),
+                ));
+            }
             IntrinsicId::TimerSkipSplit => {
                 function.instruction(&Instruction::Call(
                     context.abi.function(AbiImportId::TimerSkipSplit),
@@ -4714,6 +4719,11 @@ fn compile_expr_unconverted(
             IntrinsicId::TimerPauseGameTime => {
                 function.instruction(&Instruction::Call(
                     context.abi.function(AbiImportId::TimerPauseGameTime),
+                ));
+            }
+            IntrinsicId::TimerReset => {
+                function.instruction(&Instruction::Call(
+                    context.abi.function(AbiImportId::TimerReset),
                 ));
             }
             IntrinsicId::TimerResumeGameTime => {

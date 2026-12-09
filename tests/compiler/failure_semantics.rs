@@ -1493,12 +1493,20 @@ fn catalog_queries_expose_generic_calls_effects_and_docs_for_editor_tooling() {
         "timer.segmentWasSplit(index: u64) -> bool?"
     );
     assert_eq!(
+        library.render_signature(StdlibItemId::TimerStart),
+        "timer.start() -> None"
+    );
+    assert_eq!(
         library.render_signature(StdlibItemId::TimerSkipSplit),
         "timer.skipSplit() -> None"
     );
     assert_eq!(
         library.render_signature(StdlibItemId::TimerUndoSplit),
         "timer.undoSplit() -> None"
+    );
+    assert_eq!(
+        library.render_signature(StdlibItemId::TimerReset),
+        "timer.reset() -> None"
     );
     assert_eq!(
         library.render_signature(StdlibItemId::ProcessPath),

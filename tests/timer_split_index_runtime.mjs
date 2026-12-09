@@ -10,6 +10,7 @@ const decoder = new TextDecoder();
 const hostIndices = [-1n, -27n, -(1n << 63n), 0n, 42n];
 const observed = [];
 const observedHistory = [];
+let resets = 0;
 let skips = 0;
 let undos = 0;
 let instance;
@@ -34,6 +35,7 @@ const env = {
     },
     timer_skip_split() { skips += 1; },
     timer_undo_split() { undos += 1; },
+    timer_reset() { resets += 1; },
     timer_set_variable(keyPointer, keyLength, valuePointer, valueLength) {
         const key = text(keyPointer, keyLength);
         if (key === "Split Index") {

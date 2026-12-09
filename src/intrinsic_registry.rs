@@ -648,8 +648,10 @@ const fn dependency_roots(id: IntrinsicId) -> &'static [DependencyRoot] {
         IntrinsicId::TimerState => &[HostImport(Host::TimerGetState)],
         IntrinsicId::TimerCurrentSplitIndex => &[HostImport(Host::TimerCurrentSplitIndex)],
         IntrinsicId::TimerSegmentWasSplit => &[HostImport(Host::TimerSegmentWasSplit)],
+        IntrinsicId::TimerStart => &[HostImport(Host::TimerStart)],
         IntrinsicId::TimerSkipSplit => &[HostImport(Host::TimerSkipSplit)],
         IntrinsicId::TimerUndoSplit => &[HostImport(Host::TimerUndoSplit)],
+        IntrinsicId::TimerReset => &[HostImport(Host::TimerReset)],
         IntrinsicId::TimerPauseGameTime => &[HostImport(Host::TimerPauseGameTime)],
         IntrinsicId::TimerResumeGameTime => &[HostImport(Host::TimerResumeGameTime)],
         IntrinsicId::ProcessMainModule | IntrinsicId::ProcessModule => &[
@@ -1858,6 +1860,14 @@ pub(crate) const fn contract(id: IntrinsicId) -> IntrinsicContract {
             Everywhere,
             HostBoundary
         ),
+        IntrinsicId::TimerStart => contract!(
+            TimerStart,
+            Function,
+            signature(NO_TYPE_PARAMETERS, None, params![], NONE),
+            TIMER_WRITE,
+            Everywhere,
+            HostBoundary
+        ),
         IntrinsicId::TimerSkipSplit => contract!(
             TimerSkipSplit,
             Function,
@@ -1868,6 +1878,14 @@ pub(crate) const fn contract(id: IntrinsicId) -> IntrinsicContract {
         ),
         IntrinsicId::TimerUndoSplit => contract!(
             TimerUndoSplit,
+            Function,
+            signature(NO_TYPE_PARAMETERS, None, params![], NONE),
+            TIMER_WRITE,
+            Everywhere,
+            HostBoundary
+        ),
+        IntrinsicId::TimerReset => contract!(
+            TimerReset,
             Function,
             signature(NO_TYPE_PARAMETERS, None, params![], NONE),
             TIMER_WRITE,
